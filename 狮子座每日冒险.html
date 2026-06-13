@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>♌ 狮子座 · 每日星运</title>
+
+<!-- Open Graph 分享预览（微信/小红书/微博等） -->
+<meta property="og:title" content="♌ 狮子座 · 每日星运">
+<meta property="og:description" content="选择你的塔罗牌，揭示今日爱情·事业·财运。每天不同的命运牌面，你今天能拿到S评级吗？">
+<meta property="og:image" content="og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="♌ 狮子座 · 每日星运">
+<meta name="twitter:description" content="选择你的塔罗牌，揭示今日爱情·事业·财运。每天不同的命运牌面，你今天能拿到S评级吗？">
+<meta name="twitter:image" content="og-cover.png">
+
+<!-- 通用 SEO -->
+<meta name="description" content="狮子座专属每日塔罗运势游戏。抽取塔罗牌，获得爱情、事业、财运的星座解读与建议。黑金奢华风格，沉浸式占卜体验。">
+<meta name="keywords" content="狮子座,星座运势,塔罗牌,每日运势,星座游戏,塔罗占卜">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♌</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --black:#0A0A0F;
+  --black2:#111118;
+  --gold:#D4AF37;
+  --gold-light:#F5E6A3;
+  --gold-dim:rgba(212,175,55,0.15);
+  --gold-glow:rgba(212,175,55,0.4);
+  --white:#F2E8D5;
+  --white-dim:rgba(242,232,213,0.5);
+  --red:#C94444;
+  --green:#5A9E6F;
+  --card-w:90px;
+  --card-h:140px;
+}
+
+html,body{
+  height:100%;overflow:hidden;
+  font-family:'Noto Sans SC',sans-serif;
+  background:var(--black);color:var(--white);
+}
+
+/* ===== 星空背景 ===== */
+.bg-stars{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+
+/* ===== 主容器 ===== */
+.app{
+  position:relative;z-index:1;
+  width:100%;max-width:430px;height:100%;
+  margin:0 auto;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;
+}
+
+/* 隐藏滚动条 */
+.app::-webkit-scrollbar{display:none}
+.app{-ms-overflow-style:none;scrollbar-width:none}
+
+/* ===== 通用 ===== */
+.screen{display:none;flex-direction:column;min-height:100%;position:relative}
+.screen.active{display:flex}
+
+.serif{font-family:'Noto Serif SC',serif}
+.gold-text{color:var(--gold)}
+.gold-grad{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 40px;border:1px solid var(--gold);border-radius:40px;
+  background:transparent;color:var(--gold);
+  font-family:'Noto Serif SC',serif;font-size:1rem;font-weight:600;
+  cursor:pointer;transition:all .4s ease;
+  position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(212,175,55,0.05));
+  opacity:0;transition:opacity .4s;
+}
+.btn:hover::before{opacity:1}
+.btn:hover{box-shadow:0 0 30px rgba(212,175,55,0.2);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+
+.btn-filled{
+  background:linear-gradient(135deg,var(--gold),#C5982A);
+  color:var(--black);border-color:transparent;
+}
+.btn-filled:hover{box-shadow:0 0 40px rgba(212,175,55,0.4)}
+
+.divider{
+  width:120px;height:1px;margin:16px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* ===== ① 开屏 ===== */
+.splash{
+  justify-content:center;align-items:center;text-align:center;
+  padding:2rem;
+}
+
+.splash-logo{
+  width:180px;height:180px;margin-bottom:1.5rem;
+  position:relative;
+}
+
+.splash-logo svg{width:100%;height:100%}
+
+.splash-title{
+  font-family:'Noto Serif SC',serif;
+  font-size:1.8rem;font-weight:900;letter-spacing:4px;
+  margin-bottom:.5rem;
+}
+
+.splash-sub{
+  font-size:.85rem;color:var(--white-dim);
+  letter-spacing:2px;margin-bottom:.3rem;
+}
+
+.splash-date{
+  font-size:.8rem;color:rgba(212,175,55,0.6);
+  margin-bottom:2.5rem;
+}
+
+/* 呼吸光晕 */
+@keyframes breathe{
+  0%,100%{filter:drop-shadow(0 0 20px rgba(212,175,55,0.3))}
+  50%{filter:drop-shadow(0 0 40px rgba(212,175,55,0.6))}
+}
+.splash-logo{animation:breathe 3s ease-in-out infinite}
+
+/* 金色粒子 */
+@keyframes particle-float{
+  0%{transform:translateY(0) scale(1);opacity:.8}
+  100%{transform:translateY(-80px) scale(0);opacity:0}
+}
+
+/* ===== ② 星象 ===== */
+.astro{
+  justify-content:center;align-items:center;text-align:center;
+  padding:2rem 1.5rem;
+}
+
+.astro-header{
+  font-family:'Noto Serif SC',serif;
+  font-size:1.1rem;font-weight:600;
+  color:var(--gold);letter-spacing:3px;
+  margin-bottom:1.5rem;
+}
+
+.astro-card{
+  background:linear-gradient(160deg,rgba(212,175,55,0.08),rgba(10,10,15,0.95));
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:20px;padding:28px 24px;
+  max-width:360px;width:100%;
+  position:relative;overflow:hidden;
+  margin-bottom:2rem;
+}
+
+.astro-card::before{
+  content:'';position:absolute;top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle at 30% 30%,rgba(212,175,55,0.05),transparent 50%);
+  animation:astroShimmer 8s ease-in-out infinite;
+}
+@keyframes astroShimmer{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(180deg)}
+}
+
+.astro-icon{font-size:2.5rem;margin-bottom:12px;position:relative;z-index:1}
+.astro-title{
+  font-family:'Noto Serif SC',serif;
+  font-size:1.2rem;font-weight:700;
+  margin-bottom:12px;position:relative;z-index:1;
+}
+.astro-desc{
+  font-size:.88rem;line-height:1.8;
+  color:var(--white-dim);position:relative;z-index:1;
+}
+
+.astro-tags{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:8px;margin-top:16px;position:relative;z-index:1;
+}
+.astro-tag{
+  padding:4px 14px;border-radius:20px;
+  font-size:.72rem;font-weight:500;
+  background:rgba(212,175,55,0.1);
+  border:1px solid rgba(212,175,55,0.2);
+  color:var(--gold);
+}
+
+/* ===== ③ 选牌 ===== */
+.pick{
+  align-items:center;text-align:center;
+  padding:1.5rem 1rem;
+}
+
+.pick-title{
+  font-family:'Noto Serif SC',serif;
+  font-size:1.05rem;font-weight:600;
+  color:var(--gold);letter-spacing:2px;
+  margin-bottom:.5rem;
+}
+
+.pick-hint{
+  font-size:.78rem;color:var(--white-dim);
+  margin-bottom:1.5rem;
+}
+
+.pick-counter{
+  font-size:.82rem;color:var(--gold);
+  margin-bottom:1rem;font-weight:600;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,var(--card-w));
+  gap:14px;justify-content:center;
+  margin-bottom:1.5rem;
+}
+
+/* 塔罗牌 */
+.tarot{
+  width:var(--card-w);height:var(--card-h);
+  perspective:600px;cursor:pointer;
+  position:relative;
+}
+
+.tarot-inner{
+  width:100%;height:100%;
+  position:relative;
+  transition:transform .8s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;
+}
+
+.tarot.flipped .tarot-inner{transform:rotateY(180deg)}
+
+.tarot-face{
+  position:absolute;inset:0;
+  border-radius:12px;
+  backface-visibility:hidden;
+  overflow:hidden;
+}
+
+/* 牌背 */
+.tarot-back{
+  background:linear-gradient(160deg,#1A1A28,#0E0E18);
+  border:1.5px solid rgba(212,175,55,0.3);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+}
+
+.tarot-back svg{width:60%;height:60%;opacity:.6}
+
+.tarot-back::after{
+  content:'';position:absolute;inset:6px;
+  border:1px solid rgba(212,175,55,0.15);
+  border-radius:8px;
+}
+
+/* 牌面 */
+.tarot-front{
+  transform:rotateY(180deg);
+  background:linear-gradient(160deg,#1C1A10,#0E0E18);
+  border:1.5px solid var(--gold);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:10px 6px;text-align:center;
+}
+
+.tarot-front-icon{font-size:2rem;margin-bottom:4px}
+.tarot-front-name{
+  font-family:'Noto Serif SC',serif;
+  font-size:.7rem;font-weight:700;
+  color:var(--gold);margin-bottom:2px;
+}
+.tarot-front-type{
+  font-size:.6rem;color:var(--white-dim);
+}
+
+/* 选中状态 */
+.tarot.selected .tarot-back{
+  border-color:var(--gold);
+  box-shadow:0 0 20px rgba(212,175,55,0.4),inset 0 0 20px rgba(212,175,55,0.1);
+}
+.tarot.selected .tarot-back svg{opacity:1}
+
+/* 悬停 */
+.tarot:not(.selected):not(.disabled):hover .tarot-back{
+  border-color:rgba(212,175,55,0.5);
+  box-shadow:0 0 15px rgba(212,175,55,0.2);
+}
+
+.tarot.disabled{opacity:.35;cursor:default;pointer-events:none}
+
+/* 入场动画 */
+@keyframes cardDeal{
+  from{opacity:0;transform:translateY(40px) scale(.8) rotate(5deg)}
+  to{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+
+.tarot{animation:cardDeal .5s ease backwards}
+.tarot:nth-child(1){animation-delay:.05s}
+.tarot:nth-child(2){animation-delay:.1s}
+.tarot:nth-child(3){animation-delay:.15s}
+.tarot:nth-child(4){animation-delay:.2s}
+.tarot:nth-child(5){animation-delay:.25s}
+.tarot:nth-child(6){animation-delay:.3s}
+.tarot:nth-child(7){animation-delay:.35s}
+.tarot:nth-child(8){animation-delay:.4s}
+.tarot:nth-child(9){animation-delay:.45s}
+
+/* ===== ④⑤⑥ 翻牌运势 ===== */
+.reveal{
+  align-items:center;text-align:center;
+  padding:1.5rem;
+}
+
+.reveal-phase{
+  font-size:.75rem;color:var(--gold);
+  letter-spacing:3px;margin-bottom:.5rem;
+  font-weight:500;
+}
+
+.reveal-card-wrap{
+  width:160px;height:240px;
+  perspective:800px;
+  margin:0 auto 1.5rem;
+}
+
+.reveal-card{
+  width:100%;height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 1s cubic-bezier(.4,.2,.2,1);
+}
+
+.reveal-card.flipped{transform:rotateY(180deg)}
+
+.reveal-card .tarot-face{border-radius:16px}
+
+.reveal-card .tarot-back{
+  background:linear-gradient(160deg,#1A1A28,#0E0E18);
+  border:2px solid rgba(212,175,55,0.3);
+}
+.reveal-card .tarot-back svg{width:50%;height:50%;opacity:.5}
+
+.reveal-card .tarot-front{
+  transform:rotateY(180deg);
+  background:linear-gradient(160deg,#1C1A10,#0E0E18);
+  border:2px solid var(--gold);
+  padding:20px 14px;
+  justify-content:flex-start;padding-top:24px;
+}
+
+.reveal-front-icon{font-size:2.5rem;margin-bottom:8px}
+.reveal-front-label{
+  font-family:'Noto Serif SC',serif;
+  font-size:.72rem;color:var(--gold);
+  letter-spacing:2px;margin-bottom:4px;
+}
+.reveal-front-name{
+  font-family:'Noto Serif SC',serif;
+  font-size:1.05rem;font-weight:700;
+  color:var(--gold-light);margin-bottom:6px;
+}
+.reveal-front-stars{
+  color:var(--gold);font-size:.85rem;
+  letter-spacing:3px;margin-bottom:8px;
+}
+.reveal-front-msg{
+  font-size:.7rem;line-height:1.6;
+  color:var(--white-dim);
+}
+
+/* 运势详情 */
+.fortune-detail{
+  background:linear-gradient(160deg,rgba(212,175,55,0.06),rgba(10,10,15,0.9));
+  border:1px solid rgba(212,175,55,0.15);
+  border-radius:16px;padding:20px 18px;
+  max-width:360px;width:100%;
+  text-align:left;margin-bottom:1.5rem;
+  animation:fadeSlideUp .6s ease .8s backwards;
+}
+
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.fortune-label{
+  font-size:.72rem;color:var(--gold);
+  letter-spacing:2px;margin-bottom:10px;
+  font-weight:600;
+}
+
+.fortune-text{
+  font-size:.88rem;line-height:1.8;
+  color:var(--white-dim);margin-bottom:16px;
+}
+
+.fortune-advice{
+  background:rgba(212,175,55,0.08);
+  border-left:2px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px 14px;
+  margin-bottom:16px;
+}
+
+.fortune-advice-title{
+  font-size:.72rem;color:var(--gold);
+  font-weight:600;margin-bottom:6px;
+}
+
+.fortune-advice-text{
+  font-size:.85rem;line-height:1.7;
+  color:var(--white);
+}
+
+.fortune-actions{
+  display:flex;gap:10px;justify-content:center;
+}
+
+.btn-accept,.btn-reject{
+  flex:1;max-width:150px;
+  padding:12px 0;border-radius:30px;
+  font-family:'Noto Serif SC',serif;
+  font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:all .3s;
+  border:1px solid;
+}
+
+.btn-accept{
+  background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(212,175,55,0.1));
+  border-color:var(--gold);color:var(--gold);
+}
+.btn-accept:hover{
+  background:linear-gradient(135deg,rgba(212,175,55,0.3),rgba(212,175,55,0.15));
+  box-shadow:0 0 20px rgba(212,175,55,0.2);
+}
+
+.btn-reject{
+  background:transparent;
+  border-color:rgba(242,232,213,0.2);
+  color:var(--white-dim);
+}
+.btn-reject:hover{
+  border-color:rgba(242,232,213,0.4);
+  color:var(--white);
+}
+
+/* 得分弹出 */
+.score-fly{
+  position:fixed;left:50%;
+  font-family:'Noto Serif SC',serif;
+  font-size:1.8rem;font-weight:900;
+  pointer-events:none;z-index:99;
+  animation:flyUp 1.2s ease forwards;
+}
+.score-fly.pos{color:var(--gold)}
+.score-fly.neg{color:var(--red)}
+
+@keyframes flyUp{
+  0%{opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-80px) scale(1.4)}
+}
+
+/* ===== ⑦ 评级 ===== */
+.result{
+  align-items:center;text-align:center;
+  padding:2rem 1.5rem;
+}
+
+.result-header{
+  font-size:.78rem;color:var(--gold);
+  letter-spacing:3px;margin-bottom:.5rem;
+}
+
+.result-grade{
+  font-family:'Noto Serif SC',serif;
+  font-size:5.5rem;font-weight:900;
+  line-height:1;margin:1rem 0;
+  animation:gradeReveal 1s ease;
+}
+
+@keyframes gradeReveal{
+  0%{opacity:0;transform:scale(0) rotate(-30deg)}
+  60%{transform:scale(1.15) rotate(5deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+
+.grade-S{background:linear-gradient(135deg,#FFD700,#FF8C00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.grade-A{background:linear-gradient(135deg,#D4AF37,#F5E6A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grade-B{background:linear-gradient(135deg,#8B9EAB,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grade-C{background:linear-gradient(135deg,#8B6914,#A0824A);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.result-title{
+  font-family:'Noto Serif SC',serif;
+  font-size:1.3rem;font-weight:700;
+  margin-bottom:.5rem;
+}
+
+.result-sub{
+  font-size:.85rem;color:var(--white-dim);
+  line-height:1.6;margin-bottom:1.5rem;
+  max-width:300px;
+}
+
+.result-score-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;margin-bottom:1.5rem;
+}
+.result-score-label{font-size:.8rem;color:var(--white-dim)}
+.result-score-val{
+  font-family:'Noto Serif SC',serif;
+  font-size:2rem;font-weight:900;color:var(--gold);
+}
+
+/* 三维度总结 */
+.result-dims{
+  display:flex;gap:12px;margin-bottom:1.5rem;
+  width:100%;max-width:360px;
+}
+.result-dim{
+  flex:1;
+  background:rgba(212,175,55,0.06);
+  border:1px solid rgba(212,175,55,0.12);
+  border-radius:14px;padding:14px 8px;
+}
+.result-dim-icon{font-size:1.5rem;margin-bottom:4px}
+.result-dim-name{font-size:.7rem;color:var(--gold);margin-bottom:4px;font-weight:600}
+.result-dim-stars{color:var(--gold);font-size:.75rem;letter-spacing:1px}
+
+/* 宜忌 */
+.result-yiji{
+  background:rgba(212,175,55,0.06);
+  border:1px solid rgba(212,175,55,0.12);
+  border-radius:16px;padding:18px;
+  max-width:360px;width:100%;
+  margin-bottom:1.5rem;text-align:left;
+}
+
+.yiji-row{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.yiji-row:last-child{margin-bottom:0}
+.yiji-label{
+  font-size:.75rem;font-weight:700;
+  flex-shrink:0;padding:2px 8px;
+  border-radius:4px;
+}
+.yiji-yi .yiji-label{background:rgba(90,158,111,0.2);color:var(--green)}
+.yiji-ji .yiji-label{background:rgba(201,68,68,0.2);color:var(--red)}
+.yiji-text{font-size:.82rem;color:var(--white-dim);line-height:1.5}
+
+.result-lucky{
+  display:flex;gap:16px;justify-content:center;
+  margin-bottom:2rem;
+}
+.lucky-item{text-align:center}
+.lucky-label{font-size:.65rem;color:var(--white-dim);margin-bottom:4px}
+.lucky-val{font-size:1rem;font-weight:700;color:var(--gold)}
+
+/* ===== ⑧ 分享卡 ===== */
+.share-card{
+  background:linear-gradient(160deg,#0F0F18,#1A1520,#0F0F18);
+  border:1.5px solid rgba(212,175,55,0.25);
+  border-radius:20px;padding:28px 24px;
+  max-width:340px;width:100%;
+  text-align:center;position:relative;
+  overflow:hidden;margin-bottom:1.5rem;
+}
+
+.share-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+.share-watermark{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:8rem;opacity:.03;
+  pointer-events:none;
+}
+
+.share-header{
+  font-size:.7rem;color:var(--gold);
+  letter-spacing:3px;margin-bottom:4px;
+}
+.share-date{
+  font-size:.72rem;color:var(--white-dim);
+  margin-bottom:12px;
+}
+.share-grade{
+  font-family:'Noto Serif SC',serif;
+  font-size:3.5rem;font-weight:900;
+  line-height:1;margin-bottom:8px;
+}
+.share-title{
+  font-family:'Noto Serif SC',serif;
+  font-size:1rem;font-weight:700;
+  margin-bottom:12px;
+}
+.share-dims{
+  display:flex;justify-content:center;gap:20px;
+  margin-bottom:12px;
+}
+.share-dim{text-align:center}
+.share-dim-icon{font-size:1.2rem}
+.share-dim-stars{font-size:.65rem;color:var(--gold);letter-spacing:1px}
+.share-dim-label{font-size:.6rem;color:var(--white-dim)}
+
+.share-fortune{
+  font-size:.78rem;line-height:1.6;
+  color:var(--white-dim);
+  margin-bottom:12px;padding:0 8px;
+}
+
+.share-footer{
+  font-size:.6rem;color:rgba(212,175,55,0.4);
+  letter-spacing:2px;
+}
+
+/* ===== 过渡效果 ===== */
+.transition-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:var(--black);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  animation:transitionFade 1.5s ease forwards;
+}
+
+@keyframes transitionFade{
+  0%{opacity:0}
+  30%{opacity:1}
+  70%{opacity:1}
+  100%{opacity:0}
+}
+
+.transition-text{
+  font-family:'Noto Serif SC',serif;
+  font-size:1.1rem;color:var(--gold);
+  letter-spacing:4px;
+  animation:transTextIn .8s ease;
+}
+@keyframes transTextIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== 响应式 ===== */
+@media(max-width:380px){
+  :root{--card-w:78px;--card-h:120px}
+  .card-grid{gap:10px}
+  .splash-title{font-size:1.5rem}
+  .result-grade{font-size:4.5rem}
+}
+
+@media(min-width:430px){
+  :root{--card-w:95px;--card-h:148px}
+}
+</style>
+</head>
+<body>
+
+<svg class="bg-stars" id="bgStars" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<div class="app" id="app">
+
+  <!-- ① 开屏 -->
+  <div class="screen splash active" id="splashScreen">
+    <div class="splash-logo" id="splashLogo">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F5E6A3"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#C5982A"/>
+          </linearGradient>
+          <filter id="fGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- 外圈 -->
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#gGold)" stroke-width="1" opacity=".25">
+          <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="60s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="100" cy="100" r="82" fill="none" stroke="url(#gGold)" stroke-width=".5" opacity=".15" stroke-dasharray="4 8">
+          <animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="45s" repeatCount="indefinite"/>
+        </circle>
+        <!-- 狮子座符号 -->
+        <text x="100" y="118" text-anchor="middle" font-size="68" fill="url(#gGold)" filter="url(#fGlow)">♌</text>
+        <!-- 装饰星点 -->
+        <circle cx="38" cy="35" r="1.8" fill="#D4AF37"><animate attributeName="opacity" values=".2;.9;.2" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="165" cy="42" r="1.2" fill="#D4AF37"><animate attributeName="opacity" values=".3;1;.3" dur="2.5s" repeatCount="indefinite"/></circle>
+        <circle cx="155" cy="160" r="1.5" fill="#D4AF37"><animate attributeName="opacity" values=".2;.8;.2" dur="2.8s" repeatCount="indefinite"/></circle>
+        <circle cx="42" cy="162" r="1" fill="#D4AF37"><animate attributeName="opacity" values=".3;.7;.3" dur="3.2s" repeatCount="indefinite"/></circle>
+        <circle cx="100" cy="28" r="1.3" fill="#D4AF37"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="splash-title gold-grad serif">狮子座 · 每日星运</div>
+    <div class="splash-sub">LEO DAILY FORTUNE</div>
+    <div class="splash-date" id="splashDate"></div>
+    <div class="divider"></div>
+    <p style="font-size:.82rem;color:var(--white-dim);margin-bottom:2rem;max-width:260px;line-height:1.7;text-align:center;">
+      星辰已就位，命运的牌面等待揭晓<br>选择你的塔罗牌，洞见今日运势
+    </p>
+    <button class="btn btn-filled" onclick="goToAstro()">开启占卜 ✦</button>
+  </div>
+
+  <!-- ② 星象 -->
+  <div class="screen astro" id="astroScreen">
+    <div class="astro-header serif">✦ 今日星象 ✦</div>
+    <div class="astro-card" id="astroCard">
+      <div class="astro-icon" id="astroIcon"></div>
+      <div class="astro-title gold-grad serif" id="astroTitle"></div>
+      <div class="astro-desc" id="astroDesc"></div>
+      <div class="astro-tags" id="astroTags"></div>
+    </div>
+    <button class="btn" onclick="goToPick()">选择塔罗牌 →</button>
+  </div>
+
+  <!-- ③ 选牌 -->
+  <div class="screen pick" id="pickScreen">
+    <div class="pick-title serif">✦ 命运之选 ✦</div>
+    <div class="pick-hint">选择 3 张牌 · 分别对应爱情 · 事业 · 财运</div>
+    <div class="pick-counter" id="pickCounter">已选 0 / 3</div>
+    <div class="card-grid" id="cardGrid"></div>
+    <button class="btn btn-filled" id="pickConfirm" style="opacity:.3;pointer-events:none" onclick="startReveal()">开始翻牌 ✦</button>
+  </div>
+
+  <!-- ④⑤⑥ 翻牌运势 -->
+  <div class="screen reveal" id="revealScreen"></div>
+
+  <!-- ⑦⑧ 评级与分享 -->
+  <div class="screen result" id="resultScreen"></div>
+</div>
+
+<script>
+// ============================================================
+//  随机数系统：日期RNG用于当日基础运势，Math.random用于抽牌
+// ============================================================
+
+function dateRNG(seed) {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = ((h << 5) - h + seed.charCodeAt(i)) | 0;
+  return () => { h = (h * 1664525 + 1013904223) | 0; return (h >>> 0) / 4294967296; };
+}
+
+const TODAY = new Date();
+const DATE_STR = `${TODAY.getFullYear()}-${String(TODAY.getMonth()+1).padStart(2,'0')}-${String(TODAY.getDate()).padStart(2,'0')}`;
+const dayRNG = dateRNG(DATE_STR + '|leo|fortune');
+
+// 日期固定的随机（当日基础运势不变）
+function dRng() { return dayRNG(); }
+// 真随机（每次游玩不同：洗牌、选宜忌等）
+function liveRng() { return Math.random(); }
+function liveInt(min, max) { return min + Math.floor(liveRng() * (max - min + 1)); }
+function livePick(arr) { return arr[Math.floor(liveRng() * arr.length)]; }
+
+// 狮子座星象算法：基于日期计算当日运势基础值（同一天固定）
+function calcFortune() {
+  const dayOfYear = Math.floor((TODAY - new Date(TODAY.getFullYear(),0,0)) / 86400000);
+  const moonPhase = (dayOfYear % 30) / 30;
+  const sunAngle = ((dayOfYear + 120) % 360) / 360;
+  const leoFire = 0.7 + 0.3 * Math.sin(dayOfYear * 0.17);
+  const leoPride = 0.6 + 0.4 * Math.cos(dayOfYear * 0.23);
+
+  let love = Math.round(30 + 60 * (0.3 * leoFire + 0.4 * moonPhase + 0.3 * dRng()));
+  let career = Math.round(30 + 60 * (0.4 * leoPride + 0.3 * sunAngle + 0.3 * dRng()));
+  let wealth = Math.round(30 + 60 * (0.3 * moonPhase + 0.3 * leoPride + 0.4 * dRng()));
+
+  return {
+    love: Math.max(20, Math.min(98, love)),
+    career: Math.max(20, Math.min(98, career)),
+    wealth: Math.max(20, Math.min(98, wealth))
+  };
+}
+
+const FORTUNE = calcFortune();
+
+function starsFromScore(s) {
+  if(s>=85) return '★★★★★';
+  if(s>=70) return '★★★★☆';
+  if(s>=55) return '★★★☆☆';
+  if(s>=40) return '★★☆☆☆';
+  return '★☆☆☆☆';
+}
+
+// ============================================================
+//  今日星象数据（日期固定）
+// ============================================================
+
+const ASTRO_DATA = [
+  { icon:'🌙', title:'月亮进入狮子座领域', desc:'月亮的光辉照耀在你的星座上，情感直觉特别敏锐。今天适合倾听内心的声音，你的第六感会为你指引方向。', tags:['直觉增强','情感丰沛','适宜表达'] },
+  { icon:'☀️', title:'太阳与火星形成吉相', desc:'太阳赐予你额外的行动力和自信心。今天你的领导气质会特别突出，适合主动出击、推动重要计划。', tags:['行动力UP','自信爆棚','适宜决断'] },
+  { icon:'⭐', title:'金星照亮社交宫', desc:'金星的温柔能量影响着你的人际关系。今天适合参加社交活动、拓展人脉，你的魅力值处于高位。', tags:['魅力四射','贵人相助','适宜社交'] },
+  { icon:'🔮', title:'水星逆行结束', desc:'困扰已久的沟通障碍开始消散。思路清晰度大幅提升，之前搁置的计划可以重新启动了。', tags:['思路清晰','沟通顺畅','适宜规划'] },
+  { icon:'✨', title:'木星守护你的财帛宫', desc:'木星的扩展能量正影响你的财务领域，但也提醒你不要过度乐观。谨慎与大胆之间需要找到平衡。', tags:['财运波动','机遇暗藏','适宜审慎'] },
+  { icon:'💫', title:'海王星引发创意灵感', desc:'海王星的梦幻力量激活了你的想象力。今天特别适合从事创造性工作，灵感会在不经意间降临。', tags:['灵感爆发','想象丰富','适宜创作'] },
+  { icon:'🌟', title:'土星给予你稳定力量', desc:'土星的沉稳能量让你今天格外务实。这是处理棘手问题、建立长期规划的好时机，脚踏实地会有回报。', tags:['稳重务实','耐心增强','适宜筹谋'] },
+  { icon:'🪐', title:'天王星激活冒险精神', desc:'天王星带来突破常规的冲动。今天可能遇到意想不到的转折，保持开放心态，惊喜往往藏在意料之外。', tags:['打破常规','惊喜潜伏','适宜冒险'] },
+];
+
+// 星象用日期随机选定（同一天固定）
+const TODAY_ASTRO = ASTRO_DATA[Math.floor(dRng() * ASTRO_DATA.length)];
+
+// ============================================================
+//  22张大阿卡纳 · 每张牌含专属的狮子座三维度解读
+// ============================================================
+
+const TAROT_DECK = [
+  { id:0, name:'愚者', icon:'🃏', num:'0',
+    love:{
+      text:'愚者牌揭示你的爱情正处于全新起点。对狮子座而言，这意味着放下王者的骄傲，允许自己像初恋一样去感受心动。也许一段出乎意料的缘分正在靠近，或者你需要用全新的眼光看待身边的人。',
+      advice:'今天试着做感情中的"愚者"——不计算得失，不在意面子，单纯地去感受和表达。你的真诚会比完美的表现更打动人。'
+    },
+    career:{
+      text:'愚者在事业领域代表全新的开始和无限可能。狮子座天生的冒险精神与愚者的勇气共鸣——也许是时候跳出舒适区，尝试一条未曾走过的路了。',
+      advice:'不要害怕从零开始。今天适合头脑风暴、提出大胆的新想法。即使别人觉得天马行空，你的直觉可能正指向突破口。'
+    },
+    wealth:{
+      text:'财运上愚者提示一种"轻装上阵"的态度。对总想掌控全局的狮子座来说，今天不妨放轻松一点看待金钱——有些机会需要你先放手才能得到。',
+      advice:'避免过度精算每一笔花销。如果有学习、体验类的消费，不必犹豫——投资自己的经历永远不亏。'
+    }
+  },
+  { id:1, name:'魔术师', icon:'🎩', num:'I',
+    love:{
+      text:'魔术师赋予你今天在感情中化腐朽为神奇的能力。狮子座的表现力配上魔术师的创造力，你说的每句话都可能成为撩动心弦的魔法。沟通是今天的关键词。',
+      advice:'用你的口才和创意为感情加分。一条走心的消息、一个精心策划的约会，都能产生超乎想象的效果。'
+    },
+    career:{
+      text:'魔术师是"掌控资源"的大师牌。落在狮子座的事业宫，意味着你今天拥有整合各方力量、推动项目的卓越能力。你手中的每一项技能都是可以打出的牌。',
+      advice:'今天是展示你综合实力的好时机。主动请缨、统筹协调，让大家看到你不只是有想法，更有把想法变成现实的执行力。'
+    },
+    wealth:{
+      text:'魔术师暗示你今天有"点石成金"的潜能。也许是发现一个好的投资渠道，也许是灵光一闪的生财创意。狮子座的直觉今天特别灵敏。',
+      advice:'如果今天冒出赚钱的新点子，认真记录下来并做初步调研。魔术师的能量转瞬即逝，抓住灵感最重要。'
+    }
+  },
+  { id:2, name:'女祭司', icon:'🌙', num:'II',
+    love:{
+      text:'女祭司揭示感情中隐藏的真相。对于习惯直来直去的狮子座，今天需要多用直觉去感受——有些情感信号藏在言语之下，需要你静下心来才能捕捉到。',
+      advice:'今天少说多听。对方没有说出口的话，可能比说出来的更重要。给自己一些安静的空间，答案会自己浮现。'
+    },
+    career:{
+      text:'女祭司暗示工作中有你尚未发现的重要信息。狮子座的你可能习惯了凭气场和行动力解决问题，但今天更需要的是观察和等待。',
+      advice:'在做重要决定之前，多收集信息。今天不急于表态，"沉默的力量"会比"高调的行动"更有效。'
+    },
+    wealth:{
+      text:'女祭司在财运上代表"隐性收入"和"看不见的价值"。也许有一笔你忘记的回款，或者某项长期投资开始显现回报。',
+      advice:'今天适合审视自己的"隐性资产"——人脉、技能、知识储备。这些无形的财富往往是狮子座最容易忽略的。'
+    }
+  },
+  { id:3, name:'皇后', icon:'👸', num:'III',
+    love:{
+      text:'皇后牌是塔罗中最强的爱情牌之一！对狮子座来说，今天你散发着温暖而丰盈的魅力——不是靠霸气征服，而是靠包容和柔情。你的存在本身就是一种吸引力。',
+      advice:'展现你温柔的一面。狮子座习惯了当"王"，但今天试试当"后"——用关怀、体贴和耐心去经营感情，效果会远超预期。'
+    },
+    career:{
+      text:'皇后代表富足和创造力。在工作中，这意味着你今天特别擅长创造性地解决问题，而且你的方案会有一种"高级感"，让人印象深刻。',
+      advice:'今天做的方案或报告，注重质感和细节。皇后的能量帮你把普通的产出变得精致出众——这正是狮子座应有的品质。'
+    },
+    wealth:{
+      text:'皇后牌预示着物质上的丰盈。今天的财运整体偏好，特别适合涉及美学、设计、生活品质相关的消费或投资。',
+      advice:'如果一直想改善生活环境或升级装备，今天是不错的时机。但记住皇后的智慧——要"优雅地花钱"，而非冲动消费。'
+    }
+  },
+  { id:4, name:'皇帝', icon:'👑', num:'IV',
+    love:{
+      text:'皇帝牌与狮子座的王者本质深度共鸣。在感情中，你今天有着强大的主导力和保护欲——但要注意，"掌控"和"控制"只有一线之隔。真正的王者懂得尊重对方的自由。',
+      advice:'可以主动规划约会、做决定，但记得给对方发言权。最好的关系是"并肩的王座"，而非"单人的宝座"。'
+    },
+    career:{
+      text:'皇帝是权力与领导力的化身——这对狮子座来说简直如虎添翼！今天你的决策能力、组织能力和权威感都达到顶峰，适合处理需要拍板的重大事务。',
+      advice:'今天就是你"封王"的时刻。大胆做决定、分配任务、设定方向。你的气场会让团队自然而然地跟随。'
+    },
+    wealth:{
+      text:'皇帝在财运上代表稳健的财务管理和长期的财富积累。今天不是投机的日子，而是适合做理性的财务规划和资产盘点。',
+      advice:'像管理王国一样管理你的财务。今天适合制定或调整预算、评估投资组合的风险。稳健才是长久之道。'
+    }
+  },
+  { id:5, name:'教皇', icon:'🙏', num:'V',
+    love:{
+      text:'教皇暗示感情中需要更深层的精神连接。对热情奔放的狮子座来说，今天的功课是学会在爱情中寻找灵魂层面的共鸣——不只是外在的吸引，更是价值观的契合。',
+      advice:'和伴侣或心仪的人聊聊人生观、未来规划这类深层话题。表面的浪漫之下，精神契合才是长久关系的基石。'
+    },
+    career:{
+      text:'教皇代表智慧的传承和专业的权威。今天适合向前辈请教、参加培训，或者反过来——作为导师分享你的经验。知识的流动会带来意想不到的机遇。',
+      advice:'如果有机会当导师或分享者，不要推辞。教皇的能量让"教"与"学"都变得格外有效，而狮子座天生就是优秀的领路人。'
+    },
+    wealth:{
+      text:'教皇在财务上指向"正统"的理财之道——稳健储蓄、合规投资、听取专业建议。今天不适合剑走偏锋的理财操作。',
+      advice:'如果对某项投资拿不准，今天适合咨询专业人士。信赖权威的建议，比自己凭感觉判断更可靠。'
+    }
+  },
+  { id:6, name:'恋人', icon:'💕', num:'VI',
+    love:{
+      text:'恋人牌直指爱情的核心！这是塔罗中最明确的感情大吉牌。对狮子座来说，今天所有与爱有关的能量都被放大——心动、告白、深层连接，一切都在最佳时机。',
+      advice:'如果有想说的话、想做的事，今天就是最好的时刻。不要等"完美时机"——恋人牌告诉你，此刻即完美。'
+    },
+    career:{
+      text:'恋人牌在事业中代表"选择"。你可能面临一个重要的岔路口——两个项目、两份机会、两种方向。关键是跟随内心的热情，而非只看利弊。',
+      advice:'狮子座的直觉今天格外准确。在面对选择时，问自己"哪个让我更有激情"，答案往往就是正确的方向。'
+    },
+    wealth:{
+      text:'恋人牌的财运与"合作"密切相关。今天可能通过伴侣、合伙人或亲密关系获得财务上的好消息或机会。',
+      advice:'关注共同理财或合作投资的机会。两个人的智慧和资源结合，可能创造出1+1>2的效果。'
+    }
+  },
+  { id:7, name:'战车', icon:'⚡', num:'VII',
+    love:{
+      text:'战车牌为你的感情注入强大的前进动力。狮子座的征服欲与战车的冲劲叠加——如果你在追求某人，今天的势能可以帮你跨出决定性的一步。',
+      advice:'在感情中保持前进的勇气，但也要注意节奏。战车的智慧在于"有力但可控"——热烈地追求，但不要变成压迫。'
+    },
+    career:{
+      text:'战车是事业上最强的"推进"牌！今天你像一辆势不可挡的战车，任何障碍都可以被你的意志力和执行力碾碎。狮子座的领导力在今天达到巅峰。',
+      advice:'全力推进最重要的那个项目。今天是冲刺的日子，不要分散精力。集中火力，一击即中。'
+    },
+    wealth:{
+      text:'战车在财运上代表"快速回报"和"积极出击"。被动等待不适合今天的能量——主动寻找机会、快速做出判断，财运更佳。',
+      advice:'如果有一直在观望的投资或合作，今天的星象支持你果断行动。但切记设好止损线——战车前进很快，刹车也要灵。'
+    }
+  },
+  { id:8, name:'力量', icon:'🦁', num:'VIII',
+    love:{
+      text:'力量牌上的狮子就是你！这张牌是你的星座守护牌，在爱情中代表以温柔驯服野性——不是用蛮力，而是用内在的力量和坚定的温柔去影响对方。',
+      advice:'今天在感情中展现你"柔中带刚"的一面。真正的力量不是控制，而是让对方心甘情愿地靠近你。微笑比怒吼更有力量。'
+    },
+    career:{
+      text:'力量是你的本命牌！今天你在工作中拥有一种天然的感染力——不需要大声说话，你的存在感和坚定就能影响整个团队的士气和方向。',
+      advice:'面对困难时保持镇定，你的沉着会成为团队的定海神针。力量牌提醒你：最大的力量来自于对自己能力的信任。'
+    },
+    wealth:{
+      text:'力量牌暗示财运上需要"持久力"——不是短期的暴富，而是通过持续的努力和耐心获得稳定的回报。这与狮子座的王者格局不谋而合。',
+      advice:'今天适合做长线投资决策或制定储蓄计划。像驯服狮子一样驯服你的消费欲——克制带来的回报远超冲动。'
+    }
+  },
+  { id:9, name:'隐者', icon:'🔮', num:'IX',
+    love:{
+      text:'隐者牌对外向的狮子座是一个温柔的提醒：今天的爱情课题是"向内看"。也许你需要一些独处时间来想清楚自己真正想要什么样的感情。',
+      advice:'不必急于社交或约会。今天给自己一个安静的夜晚，泡杯茶，想想感情中什么对你最重要。清晰了内心，才能找到对的人。'
+    },
+    career:{
+      text:'隐者建议你今天暂时从聚光灯下退后一步。狮子座习惯了舞台中央，但隐者的智慧在于——有时候独立思考和深度钻研，比高调出场更有价值。',
+      advice:'今天适合做需要专注力的独立工作——研究、策划、深度思考。关掉社交媒体，进入"深度工作"模式，产出会让你自己都惊喜。'
+    },
+    wealth:{
+      text:'隐者在财运上提示"内省式理财"——回顾过去的财务决策，哪些是对的，哪些需要调整。今天不适合大额消费，适合沉淀和反思。',
+      advice:'花15分钟审视你最近一个月的消费记录。隐者的灯笼会照亮你没注意到的"漏财"之处。'
+    }
+  },
+  { id:10, name:'命运之轮', icon:'☸️', num:'X',
+    love:{
+      text:'命运之轮在转动——你的感情正处于一个转折点。对狮子座来说，这可能意味着一段关系进入新阶段，或者命中注定的人正在走向你。顺应命运的安排。',
+      advice:'今天留意生活中的"巧合"——偶遇、突然的联系、意外的邀请。命运之轮告诉你，有些缘分是注定的，你只需要接住它。'
+    },
+    career:{
+      text:'事业的命运之轮正在转动！可能有出乎意料的机会——调岗、新项目、猎头联系——打破你目前的工作节奏。狮子座的适应力在这个时刻尤为重要。',
+      advice:'对意外的变化保持开放态度。命运之轮不一定按你的剧本走，但它转向的方向，往往比你规划的更精彩。'
+    },
+    wealth:{
+      text:'命运之轮让财运充满变数——可能是意外之财，也可能是计划外的支出。总之今天的财务会有"转折"，保持灵活。',
+      advice:'不要把所有鸡蛋放在一个篮子里。命运之轮在转，今天最好的财务策略是"分散"和"灵活"。'
+    }
+  },
+  { id:11, name:'正义', icon:'⚖️', num:'XI',
+    love:{
+      text:'正义牌要求感情中的公平和诚实。对有时过于自我中心的狮子座来说，今天的功课是——在爱情中，双方的需求同等重要。天平需要平衡。',
+      advice:'检视你在关系中是否给予了对等的关注和付出。真正的爱是双向的。今天试着问对方"你需要什么"，而不只是表达"我想要什么"。'
+    },
+    career:{
+      text:'正义牌带来工作中的是非分明。今天你的判断力特别精准，适合处理需要公正裁决的事务——纠纷调解、方案评估、资源分配。',
+      advice:'今天做事严格按照规则和标准来。正义牌保护那些走正道的人，任何走捷径的冲动都要克制。'
+    },
+    wealth:{
+      text:'正义在财运上代表"因果"——过去的理财习惯在今天显现结果。如果一直谨慎理财，今天会感到安心；如果有过冲动消费，今天可能感受到压力。',
+      advice:'从今天开始建立更公正、更自律的财务习惯。正义牌的承诺是：你种什么因，就得什么果。'
+    }
+  },
+  { id:12, name:'倒吊人', icon:'🔄', num:'XII',
+    love:{
+      text:'倒吊人邀请你换个角度看待感情。习惯了主导的狮子座，今天不妨试试"放手"和"等待"——有时候，不主动反而是最高明的策略。',
+      advice:'今天在感情中练习"臣服"的智慧。不是放弃，而是暂停你的控制欲，让关系按照自然的节奏发展。答案在你放手的那一刻出现。'
+    },
+    career:{
+      text:'倒吊人建议你暂停手头的工作，换一个全新的视角审视问题。狮子座的执行力有时会让你冲得太快而忽略关键细节。今天适合"慢下来"。',
+      advice:'把你当前最头疼的问题倒过来想——如果反着做会怎样？倒吊人的启示往往来自于"逆向思维"。'
+    },
+    wealth:{
+      text:'倒吊人提示你今天暂缓所有财务行动。这不是财运差的信号，而是需要一个"冷静期"来重新评估方向。有时候"不动"就是最好的策略。',
+      advice:'今天不买、不卖、不做新的财务承诺。给自己24小时的冷静期，明天再看，想法可能完全不同。'
+    }
+  },
+  { id:13, name:'死神', icon:'🌑', num:'XIII',
+    love:{
+      text:'别怕！死神牌不代表爱情终结，而是"旧模式的死亡"和"新开始的诞生"。对狮子座来说，也许是时候放下某种不健康的感情习惯，迎接更真实的连接了。',
+      advice:'问自己：在感情中，你是否有一直放不下但其实已经过时的执念？今天是放下它的最佳时机。结束才能带来真正的开始。'
+    },
+    career:{
+      text:'死神牌象征着职业转型或项目的重大转折。旧的工作模式、过时的方法论需要被淘汰，才能为新的成长腾出空间。狮子座的勇气在此刻至关重要。',
+      advice:'如果有一个你明知不行但一直拖着没放弃的方案，今天就做了断。死神的力量在于"果断"——壮士断腕才能轻装前行。'
+    },
+    wealth:{
+      text:'死神牌暗示需要清理你的"财务废墟"——不用的会员、忘记取消的订阅、表现差劲的投资。"断舍离"后，财运才能重新流动。',
+      advice:'今天是做财务断舍离的绝佳时机。取消不必要的开支，清理财务死角。空间清理出来了，新的财富自然会流入。'
+    }
+  },
+  { id:14, name:'节制', icon:'🏺', num:'XIV',
+    love:{
+      text:'节制牌为热情如火的狮子座送来一股清风——在感情中找到平衡点。你的热烈和对方的节奏可能不同，今天的功课是学会"调配"，让两种能量和谐共存。',
+      advice:'感情不是百米冲刺，而是双人舞。今天注意配合对方的节奏，在热情和克制之间找到甜蜜的平衡。'
+    },
+    career:{
+      text:'节制提醒你在工作中寻求平衡——速度和质量、创新和稳妥、自信和谦虚。狮子座有时会因为太追求卓越而忽略了团队的步调。',
+      advice:'今天的工作关键词是"恰到好处"。不多不少，不急不缓。把你的完美主义调到80%，反而能产出最优结果。'
+    },
+    wealth:{
+      text:'节制在财运上代表"适度"。今天不是挥金如土的日子，也不是抠门节省的日子——关键是每一笔花费都花在刀刃上。',
+      advice:'今天的消费遵循"需要而非想要"原则。节制不是不花钱，而是聪明地花钱。该省省该花花，平衡即富足。'
+    }
+  },
+  { id:15, name:'恶魔', icon:'😈', num:'XV',
+    love:{
+      text:'恶魔牌照出感情中的"诱惑"和"执念"。对占有欲较强的狮子座来说，今天需要警惕——你是真的爱对方，还是害怕失去对关系的掌控？分清爱和执念很重要。',
+      advice:'审视你在感情中的"绑定感"。健康的关系是两个自由的灵魂选择在一起，而不是因为恐惧或习惯而无法分开。'
+    },
+    career:{
+      text:'恶魔牌警示工作中的"诱惑"——短期利益、不正当的捷径、或者一个看似诱人但暗藏风险的机会。狮子座的正直是你最好的护身符。',
+      advice:'面对太好的机会要多问一个"为什么"。今天的正道虽然慢，但每一步都走得踏实。记住：狮子座的荣耀不能用投机来换。'
+    },
+    wealth:{
+      text:'恶魔牌在财务上代表"物质陷阱"。今天可能面对强烈的消费冲动——也许是那个一直种草的奢侈品，也许是"限时优惠"的诱惑。',
+      advice:'在掏出钱包之前问自己："这是我需要的，还是它在操控我？"如果24小时后你还想买，再买不迟。'
+    }
+  },
+  { id:16, name:'高塔', icon:'🗼', num:'XVI',
+    love:{
+      text:'高塔牌带来感情中的"地震"——不一定是坏事，也可能是打破虚假的和谐，让真相浮出水面。狮子座最不怕直面真相，今天你的勇气会帮你度过这场震荡。',
+      advice:'如果感情中积累了太久没说的话，今天可能会爆发。与其害怕冲突，不如拥抱真实——暴风雨之后的彩虹更绚烂。'
+    },
+    career:{
+      text:'高塔预示着工作中的突发变故——计划被打乱、方案被否决、或者团队出现动荡。但对狮子座来说，颠覆恰恰是你重建王国的机会。',
+      advice:'今天如果遭遇挫折，第一反应不要是生气，而是问自己"这个废墟上我可以建造什么新东西？"破坏之中藏着创造的种子。'
+    },
+    wealth:{
+      text:'高塔警示今天可能有意外的财务冲击——紧急维修、罚款、投资突然下跌。虽然措手不及，但不会伤及根本，只要你有足够的应急储备。',
+      advice:'检查一下你的应急资金是否充足。高塔提醒我们：人生需要"财务安全垫"。如果还没有，从今天开始建立。'
+    }
+  },
+  { id:17, name:'星辰', icon:'⭐', num:'XVII',
+    love:{
+      text:'星辰牌是最温柔的祝福——在爱情中代表希望、疗愈和纯粹的连接。对经历过感情风雨的狮子座来说，今天你会感受到一种久违的安宁和被爱的确定感。',
+      advice:'允许自己脆弱。星辰牌下的爱不需要铠甲和王冠——放下防备，让真正的温暖流进来。你值得被好好爱。'
+    },
+    career:{
+      text:'星辰牌为你的事业注入希望之光。即使当前处境不够理想，这张牌保证你走在正确的方向上——只需要再坚持一下，黎明就在眼前。',
+      advice:'保持你的长期愿景。不要被短期的困难蒙蔽。星辰牌说：你追求的那个目标，是可以实现的。继续走，不要停。'
+    },
+    wealth:{
+      text:'星辰在财运上代表"希望之光"——也许当前不是最富裕的时候，但财务的转机正在悄然形成。一切都在向好的方向发展。',
+      advice:'今天适合做一个财务"愿景板"——写下你的理财目标和时间线。星辰牌的力量在于"相信"，而你的相信会吸引相应的机遇。'
+    }
+  },
+  { id:18, name:'月亮', icon:'🌛', num:'XVIII',
+    love:{
+      text:'月亮牌笼罩着一层迷雾——感情中可能有你看不清的部分。对直觉强烈的狮子座来说，今天你的感受是准确的，但看到的"事实"可能不完整。',
+      advice:'不要被表面现象迷惑。如果心里对某段关系有疑虑，认真对待这个感觉——但在获得更多信息之前，先不要下定论。'
+    },
+    career:{
+      text:'月亮牌提示工作中存在不确定性和模糊地带。可能有信息不透明的情况，或者你对某个决定拿不准。今天最重要的是——承认"我不确定"并不丢人。',
+      advice:'面对不确定性时，不要勉强自己给出确定的答案。狮子座可以说"我需要更多时间来判断"——这不是软弱，是负责。'
+    },
+    wealth:{
+      text:'月亮牌在财务上提示"小心被迷惑"。今天可能看到看似很好的理财产品或投资信息，但真相可能藏在细则里。',
+      advice:'任何需要你今天就做决定的理财产品，都先放一放。月亮牌下的"紧迫感"很可能是人为制造的——冷静是你最好的理财顾问。'
+    }
+  },
+  { id:19, name:'太阳', icon:'☀️', num:'XIX',
+    love:{
+      text:'太阳牌是塔罗中最大吉的牌之一！对应狮子座的守护星太阳——你今天在感情中光芒万丈。快乐、热情、坦诚的能量充满你的每一次互动，爱情运达到巅峰。',
+      advice:'尽情享受今天的好运势！大方地表达爱意，大方地接受赞美，大方地微笑。太阳照耀之处，一切都在发光——而你就是那个太阳。'
+    },
+    career:{
+      text:'太阳——你的守护星！今天在事业上你是绝对的主角。创造力、感染力、领导力全部满格。做什么都会发光，说什么都有说服力。',
+      advice:'今天不要低调，这不是低调的日子。主动展示你的成果、提出你的愿景、争取你想要的机会。太阳牌说：舞台是你的，去闪耀！'
+    },
+    wealth:{
+      text:'太阳牌为财运带来最阳光的祝福——收入增长、意外惊喜、投资回报，今天的金钱能量非常正面。太阳普照，财源广进。',
+      advice:'今天适合做出那些积极的财务决策——加薪谈判、投资确认、开启新的收入渠道。太阳的金色光芒就是最好的财运色。'
+    }
+  },
+  { id:20, name:'审判', icon:'📯', num:'XX',
+    love:{
+      text:'审判牌吹响了感情的"觉醒号角"。也许你需要重新审视一段关系的真正价值，或者一段你以为已经结束的缘分正在复苏。对狮子座来说，这是做出最终裁决的时刻。',
+      advice:'听从你内心深处的声音——不是面子，不是习惯，而是灵魂真正的呼唤。审判牌要求你对自己的感情做出诚实的回应。'
+    },
+    career:{
+      text:'审判牌代表职业生涯的"觉醒时刻"。你可能突然清楚地看到自己真正想走的路，或者获得一个可以改变职业轨迹的重要机会。',
+      advice:'如果今天有一个声音在对你说"是时候改变了"，认真对待它。审判牌不常出现，它出现时意味着命运的转折点到了。'
+    },
+    wealth:{
+      text:'审判在财运上代表"清算"和"重新开始"。也许是旧的债务得到解决，也许是财务观念的根本性转变。今天的财务决定可能影响深远。',
+      advice:'今天适合做一次彻底的财务"体检"——资产、负债、现金流、保险。像审判日一样清算一切，然后轻装上阵。'
+    }
+  },
+  { id:21, name:'世界', icon:'🌍', num:'XXI',
+    love:{
+      text:'世界牌是大阿卡纳的完结牌——在爱情中代表圆满和成就。一段感情可能迎来里程碑时刻：确定关系、见家长、或更深层的承诺。狮子座的你值得这份圆满。',
+      advice:'拥抱当下的幸福，不要因为害怕失去而不敢享受。世界牌说：你已经走过了漫长的旅程，这份爱是你应得的奖赏。'
+    },
+    career:{
+      text:'世界牌象征着事业上的"大功告成"！一个重要项目圆满收官、一个长期目标终于达成、或者你的能力终于获得了全面的认可。狮子座的王座在今天真正建立。',
+      advice:'好好庆祝你的成就，但也要开始思考"下一个世界"是什么。世界牌不是终点，而是下一个更高层次的起点。'
+    },
+    wealth:{
+      text:'世界牌带来财运的最高祝福——财务目标达成、投资开花结果、或者一个完整的财富计划终于形成闭环。今天是收获日。',
+      advice:'在享受收获的同时，将一部分成果用于回馈——捐赠、请客、犒劳自己。世界牌的智慧是：财富在流动中才能生生不息。'
+    }
+  }
+];
+
+// ============================================================
+//  维度定义 & 辅助数据
+// ============================================================
+
+const DIMS = [
+  { key:'love', label:'爱情运势', icon:'💖' },
+  { key:'career', label:'事业运势', icon:'⚔️' },
+  { key:'wealth', label:'财运运势', icon:'💰' },
+];
+
+const YI_POOL = [
+  '主动社交，拓展人脉','制定新计划','大胆表达自我',
+  '尝试新事物','关心家人朋友','整理财务',
+  '学习新技能','运动锻炼','争取表现机会',
+  '向心仪的人示好','提交重要方案','开启新项目',
+];
+const JI_POOL = [
+  '冲动消费','与人争执','做重大投资决策',
+  '熬夜晚睡','过度自我怀疑','忽略健康',
+  '轻信陌生人','逞强硬撑','传播八卦',
+  '纠结过去的事','压抑自己的想法','借钱给不熟的人',
+];
+
+const LUCKY_COLORS = ['金色','红色','橙色','紫色','宝蓝色','玫瑰金','琥珀色','香槟色'];
+const LUCKY_NUMBERS = [1,3,5,7,8,9,12,18,21,28,33];
+const LUCKY_DIRECTIONS = ['正东','东南','正南','西南','正西','西北','正北','东北'];
+
+// ============================================================
+//  游戏状态
+// ============================================================
+
+const state = {
+  selectedCards: [],
+  deck9: [],
+  revealIdx: 0,
+  score: 0,
+  decisions: [],
+  fortuneData: [],
+};
+
+// ============================================================
+//  星空背景
+// ============================================================
+
+function initStars() {
+  const svg = document.getElementById('bgStars');
+  const w = window.innerWidth, h = window.innerHeight;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+  let html = '';
+  // 静态星星
+  for (let i = 0; i < 80; i++) {
+    const x = Math.random() * w, y = Math.random() * h;
+    const r = Math.random() * 1.2 + 0.3;
+    const dur = (2 + Math.random() * 4).toFixed(1);
+    const delay = (Math.random() * 3).toFixed(1);
+    html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#D4AF37">
+      <animate attributeName="opacity" values=".1;.7;.1" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
+    </circle>`;
+  }
+  // 偶尔有大星星
+  for (let i = 0; i < 5; i++) {
+    const x = Math.random() * w, y = Math.random() * h;
+    const dur = (4 + Math.random() * 4).toFixed(1);
+    html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="#F5E6A3" opacity=".3">
+      <animate attributeName="opacity" values=".1;.5;.1" dur="${dur}s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="${dur}s" repeatCount="indefinite"/>
+    </circle>`;
+  }
+  svg.innerHTML = html;
+}
+
+// ============================================================
+//  界面流转
+// ============================================================
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  // 滚动到顶部
+  document.querySelector('.app').scrollTop = 0;
+}
+
+function transition(text, callback) {
+  const div = document.createElement('div');
+  div.className = 'transition-overlay';
+  div.innerHTML = `<div class="transition-text">${text}</div>`;
+  document.body.appendChild(div);
+  setTimeout(() => { div.remove(); if(callback) callback(); }, 1500);
+}
+
+function formatDate(d) {
+  const days = ['日','一','二','三','四','五','六'];
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${days[d.getDay()]}`;
+}
+
+// ============================================================
+//  ① 开屏
+// ============================================================
+document.getElementById('splashDate').textContent = formatDate(TODAY);
+
+// ============================================================
+//  ② 星象
+// ============================================================
+function goToAstro() {
+  const astro = TODAY_ASTRO;
+  document.getElementById('astroIcon').textContent = astro.icon;
+  document.getElementById('astroTitle').textContent = astro.title;
+  document.getElementById('astroDesc').textContent = astro.desc;
+  document.getElementById('astroTags').innerHTML = astro.tags.map(t => `<span class="astro-tag">${t}</span>`).join('');
+
+  transition('✦ 观测星象中 ✦', () => showScreen('astroScreen'));
+}
+
+// ============================================================
+//  ③ 选牌
+// ============================================================
+function goToPick() {
+  // 用真随机洗牌（每次游玩不同）
+  const shuffled = [...TAROT_DECK].sort(() => liveRng() - 0.5);
+  state.deck9 = shuffled.slice(0, 9);
+  state.selectedCards = [];
+
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+
+  state.deck9.forEach((card, i) => {
+    const el = document.createElement('div');
+    el.className = 'tarot';
+    el.dataset.idx = i;
+    el.innerHTML = `
+      <div class="tarot-inner">
+        <div class="tarot-face tarot-back">
+          <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="52" height="72" rx="4" fill="none" stroke="#D4AF37" stroke-width=".5" opacity=".3"/>
+            <line x1="30" y1="12" x2="30" y2="68" stroke="#D4AF37" stroke-width=".3" opacity=".2"/>
+            <line x1="8" y1="40" x2="52" y2="40" stroke="#D4AF37" stroke-width=".3" opacity=".2"/>
+            <text x="30" y="45" text-anchor="middle" font-size="18" fill="#D4AF37" opacity=".5">✦</text>
+            <circle cx="30" cy="40" r="16" fill="none" stroke="#D4AF37" stroke-width=".3" opacity=".2"/>
+          </svg>
+        </div>
+        <div class="tarot-face tarot-front">
+          <div class="tarot-front-icon">${card.icon}</div>
+          <div class="tarot-front-name">${card.name}</div>
+        </div>
+      </div>
+    `;
+    el.addEventListener('click', () => toggleCard(i, el));
+    grid.appendChild(el);
+  });
+
+  updatePickUI();
+  transition('✦ 排列命运之牌 ✦', () => showScreen('pickScreen'));
+}
+
+function toggleCard(idx, el) {
+  const pos = state.selectedCards.indexOf(idx);
+  if (pos >= 0) {
+    state.selectedCards.splice(pos, 1);
+    el.classList.remove('selected');
+  } else if (state.selectedCards.length < 3) {
+    state.selectedCards.push(idx);
+    el.classList.add('selected');
+  }
+  updatePickUI();
+}
+
+function updatePickUI() {
+  const n = state.selectedCards.length;
+  document.getElementById('pickCounter').textContent = `已选 ${n} / 3`;
+  const btn = document.getElementById('pickConfirm');
+  if (n === 3) {
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+    // 禁用未选的牌
+    document.querySelectorAll('.tarot').forEach(el => {
+      if (!el.classList.contains('selected')) el.classList.add('disabled');
+    });
+  } else {
+    btn.style.opacity = '.3';
+    btn.style.pointerEvents = 'none';
+    document.querySelectorAll('.tarot.disabled').forEach(el => el.classList.remove('disabled'));
+  }
+}
+
+// ============================================================
+//  ④⑤⑥ 翻牌
+// ============================================================
+
+function startReveal() {
+  state.revealIdx = 0;
+  state.score = 0;
+  state.decisions = [];
+
+  // 为每张选中的牌，根据牌面+维度生成运势数据
+  state.fortuneData = DIMS.map((dim, i) => {
+    const card = state.deck9[state.selectedCards[i]];
+    const score = FORTUNE[dim.key];
+    const cardReading = card[dim.key]; // 该牌在该维度的专属解读
+    return {
+      ...dim,
+      score,
+      card,
+      text: cardReading.text,
+      advice: cardReading.advice,
+      stars: starsFromScore(score)
+    };
+  });
+
+  showRevealCard(0);
+}
+
+function showRevealCard(idx) {
+  const f = state.fortuneData[idx];
+  const screen = document.getElementById('revealScreen');
+
+  screen.innerHTML = `
+    <div class="reveal-phase serif">✦ ${f.label} ✦</div>
+    <div style="font-size:.75rem;color:var(--white-dim);margin-bottom:1rem">第 ${idx+1} / 3 张 · ${f.card.name}</div>
+
+    <div class="reveal-card-wrap">
+      <div class="reveal-card" id="revealCard">
+        <div class="tarot-face tarot-back">
+          <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="52" height="72" rx="4" fill="none" stroke="#D4AF37" stroke-width=".5" opacity=".3"/>
+            <text x="30" y="45" text-anchor="middle" font-size="18" fill="#D4AF37" opacity=".5">✦</text>
+            <circle cx="30" cy="40" r="16" fill="none" stroke="#D4AF37" stroke-width=".3" opacity=".2"/>
+          </svg>
+        </div>
+        <div class="tarot-face tarot-front">
+          <div class="reveal-front-label">${f.label}</div>
+          <div class="reveal-front-icon">${f.card.icon}</div>
+          <div class="reveal-front-name">${f.card.num} · ${f.card.name}</div>
+          <div class="reveal-front-stars">${f.stars}</div>
+          <div class="reveal-front-msg" style="font-size:.62rem">${f.score >= 70 ? '大吉' : f.score >= 45 ? '中吉' : '需谨慎'}</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="revealDetail" style="display:none;width:100%;max-width:380px">
+      <div class="fortune-detail">
+        <div class="fortune-label serif">${f.icon} 「${f.card.name}」· ${f.label}解读</div>
+        <div class="fortune-text">${f.text}</div>
+        <div class="fortune-advice">
+          <div class="fortune-advice-title">✦ 星辰建议</div>
+          <div class="fortune-advice-text">${f.advice}</div>
+        </div>
+        <div class="fortune-actions">
+          <button class="btn-accept" onclick="makeDecision(${idx}, true)">✦ 采纳建议</button>
+          <button class="btn-reject" onclick="makeDecision(${idx}, false)">随心而行</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  transition(`✦ 揭示${f.label} ✦`, () => {
+    showScreen('revealScreen');
+    setTimeout(() => {
+      document.getElementById('revealCard').classList.add('flipped');
+      setTimeout(() => {
+        document.getElementById('revealDetail').style.display = 'flex';
+        document.getElementById('revealDetail').style.justifyContent = 'center';
+      }, 900);
+    }, 600);
+  });
+}
+
+function makeDecision(idx, accepted) {
+  const f = state.fortuneData[idx];
+  let points;
+  if (accepted) {
+    points = f.score >= 70 ? liveInt(18, 25) : f.score >= 45 ? liveInt(12, 18) : liveInt(8, 15);
+  } else {
+    points = f.score >= 70 ? liveInt(8, 14) : f.score >= 45 ? liveInt(10, 16) : liveInt(14, 22);
+  }
+
+  state.score += points;
+  state.decisions.push({ dim: f.key, accepted, points });
+
+  // 分数飞出
+  showScoreFly(points);
+
+  // 下一张或结算
+  state.revealIdx++;
+  if (state.revealIdx < 3) {
+    setTimeout(() => showRevealCard(state.revealIdx), 1200);
+  } else {
+    setTimeout(() => showResult(), 1200);
+  }
+}
+
+function showScoreFly(pts) {
+  const el = document.createElement('div');
+  el.className = 'score-fly pos';
+  el.textContent = '+' + pts;
+  el.style.top = '45%';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1200);
+}
+
+// ============================================================
+//  ⑦⑧ 评级 & 分享卡
+// ============================================================
+
+function showResult() {
+  const maxScore = 75;
+  const ratio = state.score / maxScore;
+  let grade, gradeTitle, gradeSub;
+
+  if (ratio >= 0.85) {
+    grade = 'S'; gradeTitle = '王者星运 · 万事大吉';
+    gradeSub = '今天的星辰全部为你排列！所有的选择都会带来好运，尽情释放狮子座的王者光芒吧。';
+  } else if (ratio >= 0.65) {
+    grade = 'A'; gradeTitle = '吉星高照 · 顺风顺水';
+    gradeSub = '星象对你十分友好，大部分事情都会朝着好的方向发展。保持自信，今天属于你。';
+  } else if (ratio >= 0.45) {
+    grade = 'B'; gradeTitle = '稳中有进 · 平稳度过';
+    gradeSub = '运势平稳，没有太大波澜。把握好现有的节奏，踏实前行就是最好的策略。';
+  } else {
+    grade = 'C'; gradeTitle = '韬光养晦 · 静待时机';
+    gradeSub = '今天的星象略有挑战，但这只是为下一次绽放蓄力。狮子座的光芒不会因一天而黯淡。';
+  }
+
+  // 选宜忌（用真随机）
+  const yiList = [], jiList = [];
+  const yiPool = [...YI_POOL].sort(() => liveRng() - 0.5);
+  const jiPool = [...JI_POOL].sort(() => liveRng() - 0.5);
+  for (let i = 0; i < 3; i++) { yiList.push(yiPool[i]); jiList.push(jiPool[i]); }
+
+  const luckyColor = livePick(LUCKY_COLORS);
+  const luckyNum = livePick(LUCKY_NUMBERS);
+  const luckyDir = livePick(LUCKY_DIRECTIONS);
+
+  const screen = document.getElementById('resultScreen');
+  screen.innerHTML = `
+    <div class="result-header serif">✦ 今日星运总评 ✦</div>
+    <div style="font-size:.78rem;color:var(--white-dim);margin-bottom:.5rem">${formatDate(TODAY)}</div>
+
+    <div class="result-grade grade-${grade}">${grade}</div>
+
+    <div class="result-title gold-grad serif">${gradeTitle}</div>
+    <div class="result-sub">${gradeSub}</div>
+
+    <div class="result-score-row">
+      <span class="result-score-label">综合得分</span>
+      <span class="result-score-val">${state.score}</span>
+    </div>
+
+    <div class="result-dims">
+      ${state.fortuneData.map(f => `
+        <div class="result-dim">
+          <div class="result-dim-icon">${f.card.icon}</div>
+          <div class="result-dim-name" style="margin-bottom:2px">${f.label.replace('运势','')}</div>
+          <div style="font-size:.6rem;color:var(--white-dim);margin-bottom:3px">${f.card.name}</div>
+          <div class="result-dim-stars">${f.stars}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="result-yiji">
+      <div class="yiji-row yiji-yi">
+        <span class="yiji-label">宜</span>
+        <span class="yiji-text">${yiList.join(' · ')}</span>
+      </div>
+      <div class="yiji-row yiji-ji">
+        <span class="yiji-label">忌</span>
+        <span class="yiji-text">${jiList.join(' · ')}</span>
+      </div>
+    </div>
+
+    <div class="result-lucky">
+      <div class="lucky-item">
+        <div class="lucky-label">幸运色</div>
+        <div class="lucky-val">${luckyColor}</div>
+      </div>
+      <div class="lucky-item">
+        <div class="lucky-label">幸运数字</div>
+        <div class="lucky-val">${luckyNum}</div>
+      </div>
+      <div class="lucky-item">
+        <div class="lucky-label">贵人方位</div>
+        <div class="lucky-val">${luckyDir}</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-size:.78rem;color:var(--gold);letter-spacing:2px;margin-bottom:1rem" class="serif">✦ 分享卡片 ✦</div>
+
+    <div class="share-card" id="shareCard">
+      <div class="share-watermark">♌</div>
+      <div class="share-header">♌ 狮子座 · 每日星运</div>
+      <div class="share-date">${formatDate(TODAY)}</div>
+      <div class="share-grade grade-${grade}" style="font-family:'Noto Serif SC',serif;font-size:3.5rem;font-weight:900;line-height:1;margin-bottom:8px">${grade}</div>
+      <div class="share-title gold-grad serif">${gradeTitle}</div>
+      <div class="share-dims">
+        ${state.fortuneData.map(f => `
+          <div class="share-dim">
+            <div class="share-dim-icon">${f.card.icon}</div>
+            <div class="share-dim-stars">${f.stars}</div>
+            <div class="share-dim-label">${f.card.name} · ${f.label.replace('运势','')}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="share-fortune">${gradeSub}</div>
+      <div style="display:flex;justify-content:center;gap:16px;margin-bottom:12px;font-size:.72rem;color:var(--gold)">
+        <span>🎨 ${luckyColor}</span><span>🔢 ${luckyNum}</span><span>🧭 ${luckyDir}</span>
+      </div>
+      <div class="share-footer">LEO DAILY FORTUNE · ♌</div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:.5rem;margin-bottom:2rem">
+      <button class="btn" onclick="location.reload()">再玩一次</button>
+    </div>
+    <div style="font-size:.7rem;color:rgba(242,232,213,0.25);margin-bottom:1rem">每天的运势都不同 · 明天再来挑战吧</div>
+  `;
+
+  transition('✦ 星辰裁定中 ✦', () => showScreen('resultScreen'));
+}
+
+// ============================================================
+//  初始化
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  initStars();
+  window.addEventListener('resize', initStars);
+});
+</script>
+</body>
+</html>
